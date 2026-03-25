@@ -1,5 +1,5 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 public class TrainConsistManagementApp {
 
@@ -7,21 +7,16 @@ public class TrainConsistManagementApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        List<String> passengerBogies = new ArrayList<>();
+        Set<String> bogieIds = new HashSet<>();
 
-        passengerBogies.add("Sleeper");
-        passengerBogies.add("AC Chair");
-        passengerBogies.add("First Class");
+        bogieIds.add("B101");
+        bogieIds.add("B102");
+        bogieIds.add("B103");
+        bogieIds.add("B101");
 
-        System.out.println("Bogies after addition: " + passengerBogies);
+        System.out.println("Unique Bogie IDs: " + bogieIds);
 
-        passengerBogies.remove("AC Chair");
-
-        System.out.println("After removal: " + passengerBogies);
-
-        System.out.println("Does Sleeper exist? " + passengerBogies.contains("Sleeper"));
-
-        System.out.println("Final bogie list: " + passengerBogies);
+        System.out.println("Total unique bogies: " + bogieIds.size());
 
         System.out.println("Program continues...");
     }

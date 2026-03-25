@@ -7,20 +7,22 @@ public class TrainConsistManagementApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        List<String> bogies = new ArrayList<>();
+        List<String> passengerBogies = new ArrayList<>();
 
-        bogies.add("Sleeper");
-        bogies.add("AC Chair");
-        bogies.add("First Class");
+        passengerBogies.add("Sleeper");
+        passengerBogies.add("AC Chair");
+        passengerBogies.add("First Class");
 
-        System.out.println("Bogies after addition: " + bogies);
+        System.out.println("Bogies after addition: " + passengerBogies);
 
-        bogies.remove("AC Chair");
+        passengerBogies.remove("AC Chair");
 
-        System.out.println("After removal: " + bogies);
+        System.out.println("After removal: " + passengerBogies);
 
-        System.out.println("Is Sleeper present? " + bogies.contains("Sleeper"));
+        System.out.println("Does Sleeper exist? " + passengerBogies.contains("Sleeper"));
 
-        System.out.println("Final bogie list: " + bogies);
+        System.out.println("Final bogie list: " + passengerBogies);
+
+        System.out.println("Program continues...");
     }
 }

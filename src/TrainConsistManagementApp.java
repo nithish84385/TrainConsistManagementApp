@@ -7,11 +7,20 @@ public class TrainConsistManagementApp {
 
         System.out.println("=== Train Consist Management App ===");
 
-        List<String> trainConsist = new ArrayList<>();
+        List<String> bogies = new ArrayList<>();
 
-        System.out.println("Train consist initialized.");
-        System.out.println("Initial bogie count: " + trainConsist.size());
+        bogies.add("Sleeper");
+        bogies.add("AC Chair");
+        bogies.add("First Class");
 
-        System.out.println("Application is running...");
+        System.out.println("Bogies after addition: " + bogies);
+
+        bogies.remove("AC Chair");
+
+        System.out.println("After removal: " + bogies);
+
+        System.out.println("Is Sleeper present? " + bogies.contains("Sleeper"));
+
+        System.out.println("Final bogie list: " + bogies);
     }
 }

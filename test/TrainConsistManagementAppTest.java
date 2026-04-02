@@ -5,20 +5,19 @@ import java.util.*;
 class TrainConsistManagementAppTest {
 
     @Test
-    void testFilterBogies() {
+    void testGroupBogies() {
 
         List<Bogie> bogies = Arrays.asList(
-                new Bogie("Sleeper", 50),
-                new Bogie("AC Chair", 70),
-                new Bogie("First Class", 65)
+                new Bogie("AC", 50),
+                new Bogie("Sleeper", 70),
+                new Bogie("AC", 65)
         );
 
-        List<Bogie> result = TrainConsistManagementApp.filterBogies(bogies);
+        Map<String, List<Bogie>> result =
+                TrainConsistManagementApp.groupBogies(bogies);
 
-        // Check size
-        assertEquals(2, result.size());
-
-        // Check condition
-        assertTrue(result.stream().allMatch(b -> b.capacity > 60));
+        // Expected vs Actual
+        assertEquals(2, result.get("AC").size());
+        assertEquals(1, result.get("Sleeper").size());
     }
 }

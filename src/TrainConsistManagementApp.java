@@ -1,26 +1,39 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+import java.util.stream.*;
+
+class Bogie {
+    String name;
+    int capacity;
+
+    Bogie(String name, int capacity) {
+        this.name = name;
+        this.capacity = capacity;
+    }
+}
 
 public class TrainConsistManagementApp {
 
+    // UC8 LOGIC METHOD
+    public static List<Bogie> filterBogies(List<Bogie> bogies) {
+        return bogies.stream()
+                .filter(b -> b.capacity > 60)
+                .collect(Collectors.toList());
+    }
+
     public static void main(String[] args) {
 
-        System.out.println("=== Train Consist Management App ===");
+        System.out.println("=== UC8: Filter Bogies ===");
 
-        List<String> bogies = new ArrayList<>();
+        List<Bogie> bogies = new ArrayList<>();
+        bogies.add(new Bogie("Sleeper", 50));
+        bogies.add(new Bogie("AC Chair", 70));
+        bogies.add(new Bogie("First Class", 65));
 
-        bogies.add("Sleeper");
-        bogies.add("AC Chair");
-        bogies.add("First Class");
+        List<Bogie> filtered = filterBogies(bogies);
 
-        System.out.println("Bogies after addition: " + bogies);
-
-        bogies.remove("AC Chair");
-
-        System.out.println("After removal: " + bogies);
-
-        System.out.println("Is Sleeper present? " + bogies.contains("Sleeper"));
-
-        System.out.println("Final bogie list: " + bogies);
+        System.out.println("Filtered Bogies (Capacity > 60):");
+        for (Bogie b : filtered) {
+            System.out.println(b.name + " - " + b.capacity);
+        }
     }
 }
